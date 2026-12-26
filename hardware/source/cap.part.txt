@@ -1,0 +1,38 @@
+partdown 3
+part "Head cap" {
+  material "ASA"
+  color "#4f8a96"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "PC"
+
+  param inner_d = 35 mm in 34.4..38 mm "Room for the round board"
+  param wall = 2.5 mm in 1.6..4 mm "Wall"
+  param cable_d = 5.4 mm in 3..6 mm "Cable slot width"
+  let foot = 1 mm
+  let roof_low = 16.1 mm
+  let roof_high = 22.1 mm
+  let outer_r = inner_d / 2 + wall
+
+  // Round cup over the magnet and the board. It stays 1 mm off the machine
+  sketch plan on xy(foot) { outline = circle(r: outer_r) }
+  cup = extrude(plan, roof_high - foot)
+  // Tongue that the cable is tied to, level with the roof, so that it prints without supports
+  sketch tongue_plan on xy(roof_high) { tongue = rect(outer_r + 13 mm, 15 mm, center: [(outer_r + 13 mm) / 2, 0], corner: 4 mm) }
+  tongue = extrude(tongue_plan, 6 mm, down: true)
+  tongue_root = fillet(edges(cup.sides, tongue, concave), 3 mm)
+  sketch room_plan on cup.bottom { room = circle(d: inner_d) }
+  room = cut(room_plan, depth: roof_low - foot)
+  // The cap goes on last, over the cable that is already soldered: so this slot is open at the bottom
+  sketch slot_plan on yz(60 mm) { way = slot(from: [0, -8 mm], to: [0, 15.1 mm - cable_d / 2], width: cable_d) }
+  cable_slot = cut(slot_plan, depth: 48 mm)
+  // Round notches for a cable tie, and a hole for the safety cord
+  sketch notch_plan on xy(roof_high) {
+    notches = repeat(rect(4 mm, 3 mm, corner: 0.8 mm), at: [[outer_r + 4 mm, 7.5 mm], [outer_r + 4 mm, -7.5 mm]])
+    cord = circle(d: 4 mm, center: [outer_r + 9 mm, 0])
+  }
+  notches = cut(notch_plan, depth: 6 mm)
+  bolt = hole(cup.top, at: [0, 0], d: 5.4 mm)
+  soft_top = chamfer(edges(cup.top, cup.sides + tongue), 0.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(cup.top, at: [0, 0])
+}

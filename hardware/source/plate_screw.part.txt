@@ -1,0 +1,12 @@
+partdown 3
+part "Magnet screw and nut" {
+  bought
+  designation "M5 x 20 mm countersunk screw with an M5 lock nut"
+  material "304 stainless"
+  color "#c9ccd1"
+  sketch half on xz { side = polygon([[0, 0.3 mm], [4.9 mm, 0.3 mm], [2.45 mm, 2.75 mm], [2.45 mm, 20.3 mm], [0, 20.3 mm]]) }
+  body = revolve(half, axis: y)
+  sketch nut_plan on xy(13 mm) { six = ngon(6, across: 8 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

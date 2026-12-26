@@ -1,0 +1,12 @@
+partdown 3
+part "Countersunk screw M5" {
+  bought
+  designation "M5 x {length:mm} countersunk screw, ISO 10642"
+  material "304 stainless"
+  color "#9aa0a6"
+  param length = 30 mm in 10..40 mm "Length"
+  // Simplified: no thread and no socket. It sits 0.3 mm below the magnet's face
+  sketch half on xz { side = polygon([[0, 0.3 mm], [4.9 mm, 0.3 mm], [2.45 mm, 2.75 mm], [2.45 mm, length + 0.3 mm], [0, length + 0.3 mm]]) }
+  body = revolve(half, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

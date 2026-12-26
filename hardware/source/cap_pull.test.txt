@@ -1,0 +1,62 @@
+{
+ "title": "Tug on the cable",
+ "format": "5.159",
+ "target": 2,
+ "body": "cap",
+ "inputs": [
+  "cap.wall",
+  "cap.inner_d",
+  "cap.cable_d",
+  "lock_nut.xsize",
+  "head_nuts.xsize"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d112jy622166136261;axis=z;parts=1q0u4,1,0 2fcbn,3,0 34kmh,1,1 3iv3f,1,0 4w1e5,1,0 5rywu,4,1 6rznd,1,0 bpv4o,1,0 c443r,1,1 fgkxd,1,0 m0qi7,1,1 mxq0v,1,0 n3jws,1,0 nk2mj,1,0 rmyxv,1,1 rvjac,1,0 yxkth,1,0;34kmh:contact=-20,33,-12.5,12.5 -20,20,-12.5,12.5 1,22.1,22.1,22.1;5rywu:contact=-20,33,-12.5,12.5 -20,20,-12.5,12.5 1,22.1,1,8;c443r:contact=-20,33,-12.5,12.5 -20,20,-12.5,12.5 1,22.1,9.6,16.1;m0qi7:contact=-20,33,-17,17 -20,20,-17,17 1,22.1,8,11.1;rmyxv:contact=-20,33,-4.9,4.9 -20,20,-4.9,4.9 1,22.1,1,22.1;rmyxv:material=304 stainless;c443r:material=304 stainless;34kmh:material=304 stainless;cap.wall @ cap.wall:mm1:2.5 @ cap.wall=2.5;cap.inner_d @ cap.inner_d:mm1:35 @ cap.inner_d=35;cap.cable_d @ cap.cable_d:mm1:5.4 @ cap.cable_d=5.4;lock_nut.xsize @ lock_nut.xsize:mm1:25 @ lock_nut.xsize=25;head_nuts.xsize @ head_nuts.xsize:mm1:25 @ head_nuts.xsize=25;c443r:layout=625,0,0,0,12.9,53,40,21.1;34kmh:layout=625,0,0,0,25.4,53,40,21.1;#=7ri8n5",
+  "touches": "0=1;0:rmyxv=0.39;0:c443r=1;1=1;1:rmyxv=0.43;1:34kmh=1;2=0",
+  "strength": "formed=",
+  "answer": "source=d112jy622166136261;axis=z;solid=4105854140;strength=694520937;up=[0,0,1];asked=405859332;seconds=8",
+  "edges": "10948dg=x -9~9 -17.49~17.49 median min0:-2.7 max:17.49,y -9~9 -17.49~17.49 median min0:-2.7 max:17.49|bolt hole [0,0,-1] from [-2.7,-2.7,16.1] to [2.7,2.7,22.1] 0t7z-lpm3-314-@0nqy;sjxtd8=x -9~9 -19.19~32.2 median min0:-2.7 max:32.2,y -9~9 -19.2~19.19 median min0:-2.7 max:19.19|bolt hole [0,0,-1] from [-2.7,-2.7,16.1] to [2.7,2.7,22.1] 0t7z-lpm3-314-@0nqy;13xo7u=x 28.5~28.5 -19.19~32.2 middle max0:26 max1:31,y 4.5~4.5 -19.2~19.19 near min2:3.5 min3:6.7,z 22.1~22.1 22.1~22.1 near min:22.1 min:22.1|notches concave [0,0,-1] from [25.2,6,16.1] to [26,6.8,22.1] 0t7z-seke-157-1gkf-o2ks-@u3z0|notches hole [0,0,-1] from [27,-2,16.1] to [31,2,22.1] 0t7z-lpm3-314-@6u44|soft_top convex [0,0,-1] from [29,3.5,21.3] to [33,7.5,22.1] 0t7z-eww0-40-b5b3-rfvt-@9pxi|soft_top flat [0,0.71,0.71] from [25.99,6.7,21.3] to [29,7.5,22.1] 0t7z-s0yb-141-5uem-@3t3b"
+ },
+ "partBox": [
+  [-20,-20,1],
+  [33,20,22.1]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "80 °C",
+ "clamps": [
+  {
+   "name": "Lower washer",
+   "faces": [
+    "room flat [0,0,-1] from [-17.49,-17.49,16.1] to [17.49,17.49,16.1] 0t7z-lpm3-77-@6gka"
+   ],
+   "between": {
+    "x": ["-9 mm","9 mm"],
+    "y": ["-9 mm","9 mm"]
+   }
+  },
+  {
+   "name": "Upper washer",
+   "faces": [
+    "tongue flat [0,0,1] from [-19.19,-19.2,22.1] to [32.2,19.19,22.1] 0t7z-lpm3-66-@hfsw"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["-9 mm","9 mm"],
+    "y": ["-9 mm","9 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cable, sideways",
+   "faces": [
+    "tongue flat [0,0,1] from [-19.19,-19.2,22.1] to [32.2,19.19,22.1] 0t7z-lpm3-66-@hfsw"
+   ],
+   "spot": ["28.5 mm","4.5 mm","22.1 mm"],
+   "force": [0,0,"-40 N"]
+  }
+ ]
+}

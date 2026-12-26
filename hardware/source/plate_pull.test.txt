@@ -1,0 +1,62 @@
+{
+ "title": "Pull at the unit",
+ "format": "5.159",
+ "target": 2,
+ "body": "magnet_plate",
+ "inputs": [
+  "magnet_plate.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d112jy622166136261;axis=z;parts=1q0u4,1,1 2fcbn,3,3 34kmh,1,0 3iv3f,1,0 4w1e5,1,0 5rywu,4,3 6rznd,1,0 bpv4o,1,0 c443r,1,0 fgkxd,1,0 fqvky,1,0 m0qi7,1,0 n3jws,1,0 nk2mj,1,0 rmyxv,1,0 rvjac,1,0 yxkth,1,0;1q0u4:contact=-68.9,69,-41.4,42.8 -30,73.2,-2,73.2 -5,0,0,0;2fcbn:contact=-68.9,69,-59.9,-4.9,50.1,-50.1,4.9,59.9 -30,73.2,-20.9,49.1,49.1,-11.1,58.9,58.9 -5,0,-5,-5,-5,0,0,0;5rywu:contact=-68.9,69,-67.5,-12.5,42.5,-42.5,12.5,67.5 -30,73.2,-28.5,41.5,41.5,-3.5,66.5,66.5 -5,0,-5,-5,-5,-5,-5,-5;2fcbn:material=304 stainless;magnet_plate.thick @ magnet_plate.thick:mm1:5 @ magnet_plate.thick=5;#=b7g1v6",
+  "touches": "0=1;0:2fcbn=1;1=1;1:2fcbn=1;2=1;2:2fcbn=1;3=0;4=0",
+  "strength": "formed=",
+  "answer": "source=d112jy622166136261;axis=z;solid=1818521660;strength=763059056;up=[0,0,1];asked=2234086759;seconds=6"
+ },
+ "partBox": [
+  [-69,-30,-5],
+  [69,73.2,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,-1,0],
+ "loadDuration": 0,
+ "temperature": "40 °C",
+ "clamps": [
+  {
+   "name": "Magnet 1",
+   "faces": [
+    "magnet_screws hole [0,0,-1] from [-57.75,51.25,-5] to [-52.25,56.75,0] 0t7z-nq4e-285-yih5-mmdm-@cucd"
+   ]
+  },
+  {
+   "name": "Magnet 2",
+   "faces": [
+    "magnet_screws hole [0,0,-1] from [52.25,51.25,-5] to [57.75,56.75,0] 0t7z-xghk-285-yih5-mjf1-@y0bq"
+   ]
+  },
+  {
+   "name": "Magnet 3",
+   "faces": [
+    "magnet_screws hole [0,0,-1] from [-2.75,-18.75,-5] to [2.75,-13.25,0] 0t7z-rmna-285-mjf1-mmdm-@z56n"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pack screws",
+   "faces": [
+    "pack_screws hole [0,0,-1] from [-7.2,17.4,-5] to [-2.8,21.8,0] 0t7z-m3x4-314-qhd0-@im0s",
+    "pack_screws hole [0,0,-1] from [24.8,17.4,-5] to [29.2,21.8,0] 0t7z-s0yb-314-zc4n-@t8lf"
+   ],
+   "force": [0,0,"50 N"]
+  },
+  {
+   "name": "End screws",
+   "faces": [
+    "end_screws hole [0,0,-1] from [-37.5,54.5,-5] to [-34.1,57.9,0] 0t7z-m3x4-314-2137-@s24e",
+    "end_screws hole [0,0,-1] from [34.1,54.5,-5] to [37.5,57.9,0] 0t7z-s0yb-314-h0ba-@7x6d"
+   ],
+   "force": [0,0,"50 N"]
+  }
+ ]
+}

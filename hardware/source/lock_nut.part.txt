@@ -1,0 +1,13 @@
+partdown 3
+part "Lock nut and wide washer" {
+  bought
+  designation "M5 lock nut with nylon ring (5 mm) and one wide M5 washer, 25 x 1.5 mm"
+  material "304 stainless"
+  color "#c9ccd1"
+  // The wide washer spreads a pull on the cable over the cap's roof
+  sketch low on xy(22.1 mm) { ring = circle(d: 25 mm) - circle(d: 5.3 mm) }
+  washer = extrude(low, 1.5 mm)
+  sketch nut_plan on xy(23.6 mm) { six = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

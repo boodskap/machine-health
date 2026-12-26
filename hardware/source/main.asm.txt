@@ -1,0 +1,57 @@
+partdown 3
+assembly "Machine health sensor" {
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use pcb = part("pcb.part")
+  use plugs = part("plugs.part")
+  use xiao = part("xiao.part")
+  use lora = part("lora.part")
+  use magnet_plate = part("magnet_plate.part")
+  use plate_magnet_1 = part("magnet.part")
+  use plate_screw_1 = part("plate_screw.part")
+  use plate_magnet_2 = part("magnet.part")
+  use plate_screw_2 = part("plate_screw.part")
+  use plate_magnet_3 = part("magnet.part")
+  use plate_screw_3 = part("plate_screw.part")
+  use head_magnet = part("magnet.part")
+  use head_screw = part("head_screw.part")
+  use head_board = part("head_board.part")
+  use head_nuts = part("head_nuts.part")
+  use cap = part("cap.part")
+  use lock_nut = part("lock_nut.part")
+  param lift = 0 deg in 0..60 deg "Tip the pack out"
+  param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  // The pack tips about its lower edge at the hinge end
+  frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
+  joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+  joint pcb_in = fixed(case.home, pcb.home, same_way: true)
+  joint plugs_in = fixed(case.home, plugs.home, same_way: true)
+  joint xiao_in = fixed(case.home, xiao.home, same_way: true)
+  joint lora_in = fixed(case.home, lora.home, same_way: true)
+
+  // Optional plate for a steel frame or cabinet
+  joint plate_on = fixed(case.wall_side, magnet_plate.case_side, same_way: true)
+  joint plate_magnet_1_on = fixed(magnet_plate.magnet_1, plate_magnet_1.foot, same_way: true)
+  joint plate_screw_1_in = fixed(magnet_plate.magnet_1, plate_screw_1.foot, same_way: true)
+  joint plate_magnet_2_on = fixed(magnet_plate.magnet_2, plate_magnet_2.foot, same_way: true)
+  joint plate_screw_2_in = fixed(magnet_plate.magnet_2, plate_screw_2.foot, same_way: true)
+  joint plate_magnet_3_on = fixed(magnet_plate.magnet_3, plate_magnet_3.foot, same_way: true)
+  joint plate_screw_3_in = fixed(magnet_plate.magnet_3, plate_screw_3.foot, same_way: true)
+
+  // The sensing head sits on the machine's bearing housing, at the end of its 1 m cable; here it stands beside, for show
+  frame machine = place(origin: [-105 mm, 10 mm, -13 mm], z: [0, 0, 1])
+  joint head_magnet_on = fixed(machine, head_magnet.foot, same_way: true)
+  joint head_screw_in = fixed(machine, head_screw.foot, same_way: true)
+  joint head_board_on = fixed(machine, head_board.foot, same_way: true)
+  joint head_nuts_on = fixed(machine, head_nuts.foot, same_way: true)
+  joint cap_on = fixed(machine, cap.home, same_way: true)
+  joint lock_nut_on = fixed(machine, lock_nut.foot, same_way: true)
+}

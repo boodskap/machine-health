@@ -1,0 +1,28 @@
+partdown 3
+part "Magnet plate" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "ASA"
+  // Optional: holds the radio unit on a steel frame or cabinet, with three pot magnets on ears that
+  // stay clear of the battery pack's latch
+  param thick = 5 mm in 4..8 mm "Thickness"
+  let magnets = [[-55 mm, 54 mm], [55 mm, 54 mm], [0, -16 mm]]
+  sketch plan on xy {
+    base = rect(82.8 mm, 75.2 mm, center: [0, 35.6 mm], corner: 5 mm)
+    arm = slot(from: [-55 mm, 54 mm], to: [55 mm, 54 mm], width: 28 mm)
+    chin = slot(from: [0, -16 mm], to: [0, 20 mm], width: 28 mm)
+    outline = round(base + arm + chin, 3 mm)
+  }
+  plate = extrude(plan, thick, down: true)
+  magnet_screws = hole(plate.top, at: magnets, d: 5.5 mm)
+  // Same places as the case's four wall screws
+  pack_screws = hole(plate.top, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.4 mm)
+  end_screws = hole(plate.top, at: [[-35.8 mm, 56.2 mm], [35.8 mm, 56.2 mm]], d: 3.4 mm)
+  soft = chamfer(edges(plate.bottom, plate.sides), 0.6 mm)
+  frame case_side = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame magnet_1 = place(origin: [-55 mm, 54 mm, 0 mm - thick - 8 mm], z: [0, 0, 1])
+  frame magnet_2 = place(origin: [55 mm, 54 mm, 0 mm - thick - 8 mm], z: [0, 0, 1])
+  frame magnet_3 = place(origin: [0, -16 mm, 0 mm - thick - 8 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Lower nut and washers" {
+  bought
+  designation "M5 nut (4 mm), one M5 washer 10 x 1 mm below it and one wide M5 washer 25 x 1.5 mm above it"
+  material "304 stainless"
+  color "#c9ccd1"
+  // The nut presses the sensor board onto the magnet. The wide upper washer carries the cap, so the cap never presses on the board
+  sketch low on xy(9.6 mm) { ring = circle(d: 10 mm) - circle(d: 5 mm) }
+  washer_low = extrude(low, 1 mm)
+  sketch nut_plan on xy(10.6 mm) { six = ngon(6, across: 8 mm) - circle(d: 5 mm) }
+  nut = extrude(nut_plan, 4 mm)
+  sketch high on xy(14.6 mm) { ring = circle(d: 25 mm) - circle(d: 5.3 mm) }
+  washer_high = extrude(high, 1.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

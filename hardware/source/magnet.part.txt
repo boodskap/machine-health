@@ -1,0 +1,12 @@
+partdown 3
+part "Pot magnet" {
+  bought
+  designation "Neodymium pot magnet, 25 mm across, 8 mm high, countersunk hole for M5"
+  mass 28 g
+  color "#c3c7cc"
+  // rough: outline from sellers' pages. Measure the height of yours
+  sketch plan on xy { outline = circle(d: 25 mm) }
+  body = extrude(plan, 8 mm)
+  screw_hole = hole(body.bottom, at: [0, 0], d: 5.5 mm, countersink_d: 11 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,40 @@
+{"model": "model.json", "out": "pics",
+ "looks": {"pack": "blue", "cover": "blue", "cell": "lipo", "charger": "board", "pcb": "pcb", "plugs": "connector", "xiao": "pcb_black", "lora": "pcb_black",
+  "cap": "teal", "magnet_plate": "teal", "head_board": "pcb", "head_magnet": "steel", "plate_magnet_*": "steel", "head_screw": "metal", "head_nuts": "metal", "lock_nut": "metal", "plate_screw_*": "metal"},
+ "cutaway": {"hide": ["lid"], "cut": ["cap", "head_board", "head_magnet"],
+  "plane": {"axis": "y", "at": 10, "remove": "-"},
+  "view": [-0.35, -1, 0.62],
+  "scene": [
+   {"name": "frame", "box": [165, 135, 10], "at": [2, 26, -18], "look": "grey", "round": 1},
+   {"name": "housing", "cylinder": [42, 70], "axis": "y", "at": [-128, 30, -53], "look": "#5d7c8c"},
+   {"name": "pad", "box": [50, 62, 30], "at": [-105, 28, -28], "look": "#5d7c8c", "round": 1},
+   {"name": "shaft", "cylinder": [13, 150], "axis": "y", "at": [-128, 20, -53], "look": "steel"},
+   {"name": "cable_1", "cylinder": [2.5, 26], "axis": "x", "at": [-79, 10, -1], "look": "black"},
+   {"name": "cable_2", "cylinder": [2.5, 20], "axis": "z", "at": [-66, 10, 6.5], "look": "black"},
+   {"name": "cable_3", "cylinder": [2.5, 47], "axis": "y", "at": [-66, 32, 14], "look": "black"},
+   {"name": "cable_4", "cylinder": [2.5, 28], "axis": "x", "at": [-53, 54, 14], "look": "black"}
+  ],
+  "labels": {
+   "cap": ["Sensing head", "printed cap, shown cut open"],
+   "head_board": ["Vibration board", "feels shaking and heat"],
+   "head_magnet": ["Magnet", "a bolt through it is better"],
+   "housing": ["Bearing housing", "of the machine"],
+   "shaft": ["Shaft", "never work near it running"],
+   "cable_3": ["Cable", "up to 1 m"],
+   "xiao": ["XIAO nRF52840", "runs the program"],
+   "lora": ["LoRa board", "sends the readings"],
+   "pack": ["Battery pack", "snaps out to charge"],
+   "case": ["Radio unit", "lid taken off"],
+   "magnet_plate": ["Magnet plate", "optional, for steel"],
+   "frame": ["Steel frame", "cooler than the bearing"]}},
+ "exploded": {
+  "hide": ["plate_screw_*"],
+  "rows": [["lock_nut", "pack", "lid"], ["cap", "charger", "cell"], ["head_nuts", "cover"], ["head_board", "plugs", "xiao", "lora"], ["head_magnet", "pcb"], ["head_screw", "case"], "magnet_plate", "plate_magnet_*"],
+  "gap": 7,
+  "labels": {
+   "lock_nut": ["Lock nut", "M5, wide washer", "l"], "cap": ["Head cap", "printed", "l"], "head_nuts": ["Nut", "M5, two washers", "l"],
+   "head_board": ["Vibration board", "34 mm across", "l"], "head_magnet": ["Pot magnet", "25 mm, M5 hole", "l"], "head_screw": ["Countersunk screw", "M5 × 30 mm", "l"],
+   "pack": ["Battery pack", "printed, snaps out"], "lid": ["Lid", "printed", "r"], "charger": ["Charger board", "TP4056, USB-C", "r"], "cell": ["LiPo battery", "103450, 1800 mAh", "r"],
+   "cover": ["Pack cover", "printed", "r"], "plugs": ["Sockets", "head, battery"], "xiao": ["XIAO nRF52840", "Seeed, from the kit"], "lora": ["LoRa board", "Wio-SX1262, 865 MHz", "r"],
+   "pcb": ["Circuit board", "65 × 29 mm", "r"], "case": ["Case", "printed", "r"], "magnet_plate": ["Magnet plate", "printed, optional", "r"], "plate_magnet_2": ["Pot magnets", "three, 25 mm", "r"]}}
+}
