@@ -1,5 +1,5 @@
 """Parts list, placement file, Gerber zip and README pictures. Called by build.sh."""
-import csv, pathlib, sys, zipfile
+import csv, pathlib, re, sys, zipfile
 from PIL import Image, ImageDraw, ImageFont
 d, n = pathlib.Path(sys.argv[1]), sys.argv[2]; b, fab = d / "build", d / "fabrication"
 rows = list(csv.DictReader(open(b / "bom.csv")))
@@ -7,7 +7,16 @@ def assembled(r): return not (r["Footprint"].startswith("Connector") or r["Footp
 with open(fab / f"{n}_parts_list.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "Manufacturer part or type", "Description", "Qty", "LCSC part (choose and check)", "Fitted by"])
     for r in rows: w.writerow([r["Value"], r["Ref"], r["Footprint"].split(":")[-1], r["MPN"], r["Description"], r["Qty"], "", "board maker or by hand" if assembled(r) else "by hand"])
-smd = {x.strip() for r in rows if assembled(r) for x in r["Ref"].split(",")}
+def refs(text):
+    """KiCad writes three or more neighbours as a range: "C1,C3-C5" is C1, C3, C4 and C5"""
+    out = []
+    for x in filter(None, (x.strip() for x in text.split(","))):
+        m = re.fullmatch(r"([A-Za-z_]+)(\d+)-(?:[A-Za-z_]+)?(\d+)", x)
+        out += [f"{m[1]}{i}" for i in range(int(m[2]), int(m[3]) + 1)] if m else [x]
+    return out
+smd = {x for r in rows if assembled(r) for x in refs(r["Ref"])}
+lost = smd - {r["Ref"] for r in csv.DictReader(open(b / "pos.csv"))}
+if lost: sys.exit("PLACEMENT: these parts are in the parts list but have no position: " + ", ".join(sorted(lost)))
 with open(fab / f"{n}_placement.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
     for r in csv.DictReader(open(b / "pos.csv")):
