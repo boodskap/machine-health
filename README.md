@@ -138,6 +138,8 @@ D8, D9 and D10 are shared with the radio. The program keeps the head's chip sile
 > [!IMPORTANT]
 > These boards have been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review them before you order.
 
+**Try the shapes on paper first.** Print the paper templates on A4 at 100 % ("Actual size"): [Machine health sensor board](hardware/pcb/fabrication/machine_health_paper_template.pdf), [Vibration head](hardware/pcb-head/fabrication/machine_health_head_paper_template.pdf). Check the rulers, stick each page on card, cut it out and lay it where the board goes. They show the outline, the screw holes and the height, not the circuit.
+
 **The vibration board** is 34 mm across and sits in the head. **The radio unit's board** is 65 × 29 mm. The pictures of the boards are [at the top of this page](#machine-health-sensor).
 
 The files are in [`hardware/pcb-head`](hardware/pcb-head) and [`hardware/pcb`](hardware/pcb): KiCad 9 projects, and in `fabrication` the Gerber files, parts lists, placement files, schematics and assembly drawings. Order both with 2 layers, 1.6 mm, lead-free finish. The round one needs a material for hot places (Tg 150 °C or more) and tracks of 0.15 mm spacing. The shops' part numbers are left empty, because we could not check them. Look at the maker's preview for the direction of each part.
