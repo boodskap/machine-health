@@ -4,6 +4,18 @@ A battery sensor that you can print and build yourself, for motors, pumps, fans 
 
 ![Cutaway of the sensing head on a bearing housing, joined by a cable to the radio unit on a steel frame](docs/images/cutaway.png)
 
+The vibration board, in the head:
+
+![Top and bottom of the round vibration board](docs/images/pcb_head.png)
+
+![The round vibration board with its parts](docs/images/pcb_head_assembled.png)
+
+The radio unit's board:
+
+![Top and bottom of the radio unit's board](docs/images/pcb.png)
+
+![The radio unit's board with the radio boards on it](docs/images/pcb_assembled.png)
+
 It is made for places with many ordinary machines and no monitoring yet: factories and workshops, food and textile plants, water and sewage works, buildings with pumps and air handlers, farms, and cold stores.
 
 > [!IMPORTANT]
@@ -126,17 +138,7 @@ D8, D9 and D10 are shared with the radio. The program keeps the head's chip sile
 > [!IMPORTANT]
 > These boards have been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review them before you order.
 
-**The vibration board,** 34 mm across, in the head:
-
-![Top and bottom of the round vibration board](docs/images/pcb_head.png)
-
-![The round vibration board with its parts](docs/images/pcb_head_assembled.png)
-
-**The radio unit's board,** 65 × 29 mm:
-
-![Top and bottom of the radio unit's board](docs/images/pcb.png)
-
-![The radio unit's board with the radio boards on it](docs/images/pcb_assembled.png)
+**The vibration board** is 34 mm across and sits in the head. **The radio unit's board** is 65 × 29 mm. The pictures of the boards are [at the top of this page](#machine-health-sensor).
 
 The files are in [`hardware/pcb-head`](hardware/pcb-head) and [`hardware/pcb`](hardware/pcb): KiCad 9 projects, and in `fabrication` the Gerber files, parts lists, placement files, schematics and assembly drawings. Order both with 2 layers, 1.6 mm, lead-free finish. The round one needs a material for hot places (Tg 150 °C or more) and tracks of 0.15 mm spacing. The shops' part numbers are left empty, because we could not check them. Look at the maker's preview for the direction of each part.
 
